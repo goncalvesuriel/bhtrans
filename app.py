@@ -471,9 +471,11 @@ if df_bruto is not None:
                     size="Qtd",
                     color="Qtd",
                     hover_name="Reg",
-                    zoom=10,
+                    center={"lat": -19.9167, "lon": -43.9345},
+                    zoom=10.5,
                     map_style="carto-positron",
                 )
+                fig_mapa.update_layout(margin={"r": 0, "t": 0, "l": 0, "b": 0})
                 st.plotly_chart(fig_mapa, use_container_width=True)
     # --- ABA 5: RELATÓRIO ---
     with aba_relatorio:
