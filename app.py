@@ -453,8 +453,7 @@ if df_bruto is not None:
             df_m["Lon"] = df_m["Reg"].map(lambda x: coords.get(str(x).strip(), [None, None])[1])
             df_m = df_m.dropna(subset=["Lat", "Lon"])
             if not df_m.empty:
-                st.plotly_chart(px.scatter_mapbox(df_m, lat="Lat", lon="Lon", size="Qtd", color="Qtd", zoom=10, mapbox_style="carto-positron"), use_container_width=True)
-
+                st.plotly_chart(px.scatter_map(df_m, lat="Lat", lon="Lon", size="Qtd", color="Qtd", zoom=10, map_style="carto-positron"), use_container_width=True)
     # --- ABA 5: RELATÓRIO ---
     with aba_relatorio:
         st.subheader("Gerador de Relatórios")
