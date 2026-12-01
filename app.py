@@ -442,10 +442,21 @@ if df_bruto is not None:
                 fig_s = go.Figure(go.Sankey(node=dict(label=labs), link=dict(source=[d_l[o] for o in agr[col_antigo]], target=[d_l[d] for d in agr[col_novo]], value=agr['v'])))
                 st.plotly_chart(fig_s, use_container_width=True)
 
-    # --- ABA 4: MAPA ---
+# --- ABA 4: MAPA ---
     with aba_mapa:
         st.subheader("Distribuição Geográfica")
-        coords = {"Centro-Sul": [-19.9360, -43.9352], "Hipercentro": [-19.9190, -43.9386], "Pampulha": [-19.8587, -43.9723], "Venda Nova": [-19.8055, -43.9774], "Barreiro": [-19.9776, -44.0232], "Nordeste": [-19.8703, -43.9238], "Noroeste": [-19.9149, -43.9880], "Leste": [-19.9174, -43.9056], "Oeste": [-19.9463, -43.9806], "Norte": [-19.8242, -43.9360]}
+        coords = {
+            "Centro-Sul": [-19.9360, -43.9352],
+            "Hipercentro": [-19.9190, -43.9386],
+            "Pampulha": [-19.8587, -43.9723],
+            "Venda Nova": [-19.8055, -43.9774],
+            "Barreiro": [-19.9776, -44.0232],
+            "Nordeste": [-19.8703, -43.9238],
+            "Noroeste": [-19.9149, -43.9880],
+            "Leste": [-19.9174, -43.9056],
+            "Oeste": [-19.9463, -43.9806],
+            "Norte": [-19.8242, -43.9360],
+        }
         if "Regional" in df.columns:
             df_m = df["Regional"].value_counts().reset_index()
             df_m.columns = ["Reg", "Qtd"]
@@ -453,7 +464,17 @@ if df_bruto is not None:
             df_m["Lon"] = df_m["Reg"].map(lambda x: coords.get(str(x).strip(), [None, None])[1])
             df_m = df_m.dropna(subset=["Lat", "Lon"])
             if not df_m.empty:
-                st.plotly_chart(px.scatter_map(df_m, lat="Lat", lon="Lon", size="Qtd", color="Qtd", zoom=10, map_style="carto-positron"), use_container_width=True)
+                fig_mapa = px.scatter_map(
+                    df_m,
+                    lat="Lat",
+                    lon="Lon",
+                    size="Qtd",
+                    color="Qtd",
+                    hover_name="Reg",
+                    zoom=10,
+                    map_style="carto-positron",
+                )
+                st.plotly_chart(fig_mapa, use_container_width=True)
     # --- ABA 5: RELATÓRIO ---
     with aba_relatorio:
         st.subheader("Gerador de Relatórios")
